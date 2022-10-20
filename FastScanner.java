@@ -132,9 +132,31 @@ class FastScanner implements AutoCloseable {
         }
     }
 
+    public boolean hasNextLong(int radix) throws IOException {
+        reader.mark(1000000);
+        boolean result;
+        result = nextIntNoThrow(radix) != (long) Integer.MIN_VALUE - 1;
+        reader.reset();
+        return result;
+    }
+
+
+
+    public long nextLong(int radix) throws IOException {
+        String nextLongStr;
+        while ((nextLongStr = nextNoThrow()) != null) {
+            try {
+                return Long.parseLong(nextLongStr, radix);
+            } catch (NumberFormatException ignore){
+
+            }
+
+        }
+        throw new NoSuchElementException();
+    }
     private boolean isNumber(String s, int radix) {
         try {
-            Integer.parseInt(s, radix);
+            Long.parseLong(s, radix);
             return true;
         } catch (NumberFormatException e) {
             return false;
