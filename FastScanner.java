@@ -5,17 +5,17 @@ import java.util.NoSuchElementException;
  * Class for buffered reading int and double values
  */
 class FastScanner implements AutoCloseable {
-    private final BufferedReader reader;
+    private final FastBufferedReader reader;
 
     /**
      * call this method to initialize reader for InputStream
      */
     public FastScanner(InputStream input) {
-        reader = new BufferedReader(new InputStreamReader(input));
+        reader = new FastBufferedReader(new InputStreamReader(input));
     }
 
     public FastScanner(String s) {
-        reader = new BufferedReader(new StringReader(s));
+        reader = new FastBufferedReader(new StringReader(s));
     }
 
     public String nextLineNoThrow() throws IOException {
@@ -63,6 +63,16 @@ class FastScanner implements AutoCloseable {
         return read;
     }
 
+    private int skipWhitespacesWspp() throws IOException {
+        int read;
+        while ((read = reader.read()) != -1) {
+            if (Character.isLetter(read) | (read == '\'') | Character.DASH_PUNCTUATION == Character.getType(read)) {
+                break;
+            }
+        }
+        return read;
+    }
+
 
     public String nextNoThrow() throws IOException {
         int c = skipWhitespaces();
@@ -70,6 +80,20 @@ class FastScanner implements AutoCloseable {
         if (c != -1) {
             StringBuilder sb = new StringBuilder(Character.toString(c));
             while ((read = reader.read()) != -1 && !Character.isWhitespace(read)) {
+                sb.append((char) read);
+            }
+            return sb.toString();
+        } else {
+            return null;
+        }
+    }
+
+    public String nextNoThrowWspp() throws IOException {
+        int c = skipWhitespacesWspp();
+        int read;
+        if (c != -1) {
+            StringBuilder sb = new StringBuilder(Character.toString(c));
+            while ((read = reader.read()) != -1 && (Character.isLetter(read) | (read == '\'') | Character.DASH_PUNCTUATION == Character.getType(read))) {
                 sb.append((char) read);
             }
             return sb.toString();
@@ -164,7 +188,7 @@ class FastScanner implements AutoCloseable {
     }
 
     @Override
-    public void close() throws Exception {
+    public void close() throws IOException {
         reader.close();
     }
 
