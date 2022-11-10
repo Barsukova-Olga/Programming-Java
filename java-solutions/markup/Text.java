@@ -11,4 +11,9 @@ public class Text implements Element {
     public void toMarkdown(StringBuilder sb) {
         sb.append(text);
     }
+
+    @Override
+    public void toHtml(StringBuilder sb) {
+        sb.append(text);
+    }
 }
