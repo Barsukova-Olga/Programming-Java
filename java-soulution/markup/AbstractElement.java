@@ -15,4 +15,11 @@ public abstract class AbstractElement implements Element {
             element.toMarkdown(sb);
         }
     }
+
+    @Override
+    public void toHtml(StringBuilder sb) {
+        for (Element element : elements) {
+            element.toHtml(sb);
+        }
+    }
 }

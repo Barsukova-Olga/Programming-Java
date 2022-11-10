@@ -13,4 +13,18 @@ public class Emphasis extends AbstractElement {
         super.toMarkdown(sb);
         sb.append("*");
     }
+
+    @Override
+    public void toHtml(StringBuilder sb) {
+        sb.append("<em>");
+        super.toHtml(sb);
+        sb.append("</em>");
+    }
+
+    public static void main(String[] args) {
+        Paragraph em = new Paragraph(List.of(new Emphasis(List.of(new Text("Hello")))));
+        StringBuilder sb = new StringBuilder();
+        em.toHtml(sb);
+        System.out.println(sb);
+    }
 }

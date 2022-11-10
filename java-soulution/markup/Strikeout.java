@@ -13,4 +13,11 @@ public class Strikeout extends AbstractElement {
         super.toMarkdown(sb);
         sb.append("~");
     }
+
+    @Override
+    public void toHtml(StringBuilder sb) {
+        sb.append("<s>");
+        super.toHtml(sb);
+        sb.append("</s>");
+    }
 }

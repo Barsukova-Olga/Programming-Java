@@ -13,4 +13,11 @@ public class Strong extends AbstractElement {
         super.toMarkdown(sb);
         sb.append("__");
     }
+
+    @Override
+    public void toHtml(StringBuilder sb) {
+        sb.append("<strong>");
+        super.toHtml(sb);
+        sb.append("</strong>");
+    }
 }
