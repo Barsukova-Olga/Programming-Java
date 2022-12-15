@@ -11,16 +11,13 @@ public class Variable implements Operand{
     }
     @Override
     public int evaluate(int x, int y, int z) {
-        switch (str){
-            case "x":
-                return x;
-            case "y":
-                return y;
-            case "z":
-                return z;
-            default:
-                return 0;
-        }
+        return switch (str) {
+            case "x" -> x;
+            case "y" -> y;
+            case "z" -> z;
+            // :NOTE: выкидывать ошибку
+            default -> 0;
+        };
     }
 
     @Override
@@ -42,6 +39,6 @@ public class Variable implements Operand{
 
     @Override
     public int hashCode() {
-        return Objects.hash(str);
+        return Objects.hash(this.getClass(), str);
     }
 }

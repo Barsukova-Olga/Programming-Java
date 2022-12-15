@@ -32,6 +32,6 @@ public class Const implements Operand{
 
     @Override
     public int hashCode() {
-        return Objects.hash(consta);
+        return Objects.hash(this.getClass(), consta);
     }
 }
