@@ -41,6 +41,6 @@ public abstract class Binary implements Operand{
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.getClass(), operator, left, right);
+        return Objects.hash(this.getClass(), left, right);
     }
 }
