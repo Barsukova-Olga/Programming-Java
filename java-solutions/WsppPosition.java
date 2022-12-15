@@ -45,7 +45,7 @@ public class WsppPosition {
         }
     }
 
-    private record Position(int row, int col) { // :NOTE: 2 инта в объекте - много памяти
+    private record Position(int row, int col) {
     }
 
     private static class WordEntry {
